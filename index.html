@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Prototype: Jaserie Deep Sleep Pillow 3.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#101350;--navy2:#1b2080;--cream:#f6f1e7;--ink:#161a33;--mute:#5a5f7a;--line:#e4e0d6;--accent:#d94f00;--star:#f5a623;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff;line-height:1.55;font-size:16px;padding-bottom:84px}
+img,video{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.proto{background:#111;color:#fff;text-align:center;font-size:13px;font-weight:700;padding:8px 12px;letter-spacing:.02em}
+.proto span{background:#ffd24a;color:#111;padding:2px 8px;border-radius:99px;margin-right:6px}
+.ship{background:var(--navy);color:#fff;text-align:center;font-size:13px;font-weight:600;padding:8px 12px}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-bottom:1px solid var(--line);background:#fff}
+.logo{font-weight:800;letter-spacing:.14em;color:var(--navy);font-size:18px;text-decoration:none}
+.cart{display:flex;align-items:center;gap:6px;font-weight:700;font-size:14px;text-decoration:none;color:var(--navy)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+h1,h2,h3{font-weight:800;letter-spacing:-.025em;line-height:1.08;color:var(--navy)}
+h1{font-size:clamp(30px,8.2vw,46px)}
+h2{font-size:clamp(26px,6.6vw,38px);margin-bottom:12px}
+h3{font-size:19px;letter-spacing:-.015em;line-height:1.2}
+.sub{color:var(--mute);font-size:17px}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding:0 0 28px}
+.bhead,.bbody,.gal{min-width:0}
+.hero{grid-template-areas:'head' 'gal' 'body'}
+.bhead{grid-area:head;padding-top:16px}.gal{grid-area:gal}.bbody{grid-area:body}
+.gal{position:relative;margin:0 -18px}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:#eef0f7}
+.slides::-webkit-scrollbar{display:none}
+.slides img{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:1/1;object-fit:cover;width:100%}
+.dots{display:flex;justify-content:center;gap:6px;padding:10px 0 0}
+.dots i{width:7px;height:7px;border-radius:99px;background:#cfd2e3;transition:.2s}
+.dots i.on{background:var(--navy);width:20px}
+.thumbs{display:none}
+.rating{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;text-decoration:none;flex-wrap:wrap}
+.stars{color:var(--star);letter-spacing:2px;font-size:15px}
+.rating u{color:var(--mute);font-weight:500}
+.bhead h1{margin:8px 0 10px}
+.price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:18px 0 6px}
+.price b{font-size:40px;font-weight:800;color:var(--navy);letter-spacing:-.03em;line-height:1}
+.price s{color:var(--mute);font-size:19px}
+.price em{font-style:normal;background:var(--accent);color:#fff;font-weight:800;font-size:13px;padding:4px 9px;border-radius:99px}
+.offer{display:flex;gap:10px;align-items:center;background:#fff4ea;border:1px solid #f4cfae;border-radius:12px;padding:10px 14px;font-size:15px;font-weight:600;margin:12px 0}
+.offer svg{flex:none}
+fieldset{border:0;margin:16px 0 0}
+legend{font-weight:700;font-size:14px;margin-bottom:8px}
+legend span{font-weight:500;color:var(--mute)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.opt label{display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:12px;padding:12px;font-weight:700;font-size:15px;line-height:1.2;min-height:56px}
+.opt input:checked+label{border-color:var(--navy);box-shadow:0 0 0 3px #1013501f}
+.opt input:focus-visible+label{outline:3px solid var(--accent);outline-offset:2px}
+.sw{width:26px;height:26px;border-radius:50%;flex:none;border:1px solid #0002}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:var(--navy);color:#fff;border:0;border-radius:14px;font:800 18px/1 "Plus Jakarta Sans",system-ui,sans-serif;min-height:60px;padding:0 20px;text-decoration:none;cursor:pointer;margin-top:18px;transition:transform .15s,background .15s}
+.cta:hover{background:var(--navy2)}
+.cta:active{transform:scale(.985)}
+.cta:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.cta small{font-weight:600;font-size:14px;opacity:.85}
+.under{display:grid;gap:6px;margin-top:12px;font-size:14px;color:var(--mute);font-weight:500}
+.under div{display:flex;gap:8px;align-items:center}
+.under svg{flex:none;color:var(--navy)}
+.minis{display:grid;gap:10px;margin-top:22px}
+.mini{background:var(--cream);border-radius:14px;padding:14px 16px}
+.mini p{font-size:15px;font-weight:500;margin:4px 0 6px}
+.mini small{color:var(--mute);font-weight:600;font-size:13px}
+.minis a{font-weight:700;font-size:14px;color:var(--navy)}
+/* sections */
+section{padding:56px 0}
+.cream{background:var(--cream)}
+.navy{background:var(--navy);color:#fff}
+.navy h2{color:#fff}
+.lead{max-width:640px;margin-bottom:26px}
+.two{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.card{background:#fff;border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
+.card img{width:100%}
+.card div{padding:18px}
+.card p{color:var(--mute);margin-top:6px;font-size:15px}
+.ba img{border-radius:var(--r)}
+.facts{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.fact{display:flex;gap:14px;align-items:flex-start;padding:16px;background:#fff;border-radius:14px;border:1px solid var(--line)}
+.fact b{display:block;font-size:17px;color:var(--navy);font-weight:800}
+.fact span{color:var(--mute);font-size:15px}
+.fact svg{flex:none;color:var(--navy);margin-top:2px}
+/* reviews */
+.sum{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;margin-bottom:28px}
+.big{display:flex;align-items:center;gap:16px}
+.big b{font-size:64px;font-weight:800;line-height:1;color:var(--navy);letter-spacing:-.04em}
+.big p{font-size:14px;color:var(--mute);font-weight:500}
+.bar{display:grid;grid-template-columns:34px 1fr 34px;gap:8px;align-items:center;font-size:13px;font-weight:600;margin:5px 0}
+.bar i{height:8px;border-radius:9px;background:#e6e3da;overflow:hidden}
+.bar b{display:block;height:100%;background:var(--navy);border-radius:9px}
+.bar span:last-child{text-align:right;color:var(--mute)}
+.rvs{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.rv{background:#fff;border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
+.rvs2{margin-top:14px}.rv.nop blockquote{padding-top:18px}
+.rv img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#eee}
+.rv blockquote{padding:16px 18px 6px;font-size:16px;font-weight:500}
+.rv figcaption{padding:0 18px 16px;font-size:13px;font-weight:600;color:var(--mute)}
+.rv figcaption em{font-style:normal;font-weight:500}
+.wall{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:26px}
+.wall img{aspect-ratio:1;object-fit:cover;width:100%;border-radius:10px;background:#eee}
+.proof{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.vid{margin-top:22px;border-radius:var(--r);overflow:hidden;background:#000;max-width:360px}
+.vid video{width:100%;max-height:520px}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+/* faq */
+details{border-bottom:1px solid var(--line);padding:2px 0}
+summary{cursor:pointer;list-style:none;font-weight:700;font-size:17px;padding:18px 36px 18px 0;position:relative;color:var(--navy);min-height:48px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:26px;font-weight:600}
+details[open] summary::after{content:"\2212"}
+details p{padding:0 0 18px;color:#3b4060}
+/* final */
+.final{text-align:center}
+.final p{color:#cfd3f3;max-width:520px;margin:0 auto 22px}
+.final .cta{background:#fff;color:var(--navy);max-width:420px;margin:0 auto}
+.final .cta:hover{background:var(--cream)}
+footer{padding:26px 0 30px;font-size:13px;color:var(--mute);text-align:center}
+footer a{font-weight:700;color:var(--navy)}
+/* sticky */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid var(--line);box-shadow:0 -8px 24px #10135018;padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;transform:translateY(110%);transition:transform .25s}
+.sticky.show{transform:none}
+.sticky .p{line-height:1.1}
+.sticky .p b{font-size:22px;font-weight:800;color:var(--navy);display:block}
+.sticky .p s{font-size:12px;color:var(--mute)}
+.sticky .cta{margin:0;min-height:52px;font-size:16px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media (min-width:860px){
+ body{padding-bottom:0}
+ .hero{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-areas:'gal head' 'gal body';grid-template-rows:auto 1fr;column-gap:48px;row-gap:0;padding:32px 0 56px;align-items:start}
+ .bhead{padding-top:0}.bbody{padding-top:0}
+ .gal{margin:0;position:sticky;top:20px}
+ .slides{border-radius:20px}
+ .dots{display:none}
+ .thumbs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:10px}
+ .thumbs button{border:2px solid transparent;border-radius:10px;overflow:hidden;padding:0;background:none;cursor:pointer}
+ .thumbs button.on{border-color:var(--navy)}
+ .thumbs img{aspect-ratio:1;object-fit:cover;width:100%}
+ .two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+ .facts{grid-template-columns:1fr 1fr}
+ .sum{grid-template-columns:320px minmax(0,1fr);align-items:center}
+ .rvs{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .rvs2{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .proof{grid-template-columns:280px minmax(0,1fr);gap:24px;align-items:start}
+ .wall{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:22px}
+ .sticky{display:none}
+ .minis{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="proto"><span>Prototype</span>not live. Layout test only, buy buttons go to the real page.</div>
+<div class="ship">Free shipping on orders RM150 and above</div>
+<header class="top">
+ <a class="logo" href="#top">JASERIE</a>
+ <a class="cart" href="https://jaserie.com/cart/"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>Cart</a>
+</header>
+
+<main id="top">
+<div class="wrap hero">
+ <div class="gal" id="gal">
+  <div class="slides" id="slides">
+   <img src="assets/p0.webp" alt="Jaserie Deep Sleep Pillow 3.0 on a bed" width="1024" height="1024" fetchpriority="high">
+   <img src="assets/p6.webp" alt="Woman sleeping on her back on the pillow" width="1024" height="1024">
+   <img src="assets/p3.webp" alt="Pillow 3.0 with its adjustable extension layer" width="1024" height="1024">
+   <img src="assets/p4.webp" alt="Contour shape of the pillow" width="1024" height="1024">
+   <img src="assets/p5.webp" alt="Memory foam pillow with arm resting on it" width="1024" height="1024">
+   <img src="assets/p2.webp" alt="Pillow 1.0, 2.0 and 3.0 side by side with packaging" width="1024" height="1024">
+  </div>
+  <div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="thumbs" id="thumbs"></div>
+ </div>
+
+ <div class="bhead">
+  <a class="rating" href="#reviews"><span class="stars">★★★★★</span><b>4.86</b><u>326 Shopee reviews</u></a>
+  <h1>Wake up without neck pain. Adjust the height to fit you.</h1>
+  <p class="sub">Jaserie Deep Sleep Pillow 3.0. Memory foam with removable layers, so you set the height and firmness yourself.</p>
+ </div>
+ <div class="bbody">
+
+  <div class="price"><b>RM258</b><s>RM308</s><em>-16%</em></div>
+  <div class="offer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d94f00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1s4 1 6 1zm0 0c2-4 6-4 6-1s-4 1-6 1z"/></svg><span>Free gift bag + RM10 off this week</span></div>
+
+  <fieldset>
+   <legend>Pillowcase <span>(pick your feel)</span></legend>
+   <div class="opts">
+    <div class="opt"><input type="radio" name="case" id="c1" checked><label for="c1"><i class="sw" style="background:#9fdcf2"></i>Cool Comfort</label></div>
+    <div class="opt"><input type="radio" name="case" id="c2"><label for="c2"><i class="sw" style="background:#14206b"></i>Cloud Comfort</label></div>
+   </div>
+  </fieldset>
+
+  <a class="cta" id="mainCta" href="https://jaserie.com/product/jaserie-pillow/">Add to cart <small>RM258</small></a>
+  <div class="under">
+   <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="6" width="14" height="10" rx="1"/><path d="M15 9h4l3 3v4h-7z"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>Free shipping, orders over RM150 qualify and this pillow does</div>
+   <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-12 7l-5 1 1-4a8 8 0 1 1 16-4z"/></svg>Questions? <a href="https://wa.me/601156264992"><b>WhatsApp us</b></a></div>
+  </div>
+
+  <div class="minis" id="mini">
+   <div class="mini"><span class="stars">★★★★★</span><p>"The neck support design helps with sleeping posture. So far the neck pain and back pain is reduced."</p><small>t***t, Shopee buyer</small></div><div class="mini"><span class="stars">★★★★★</span><p>"Tested few day can easily get in sleep and next day wake up neck feel relax"</p><small>j***e, Shopee buyer</small></div><div class="mini"><span class="stars">★★★★★</span><p>"Good support for my neck, and shoulder pain."</p><small>j***3, Shopee buyer</small></div>
+   <a href="#reviews">Read all 326 reviews and see customer photos</a>
+  </div>
+ </div>
+</div>
+
+<section class="cream" id="why">
+ <div class="wrap two">
+  <div class="ba"><img src="assets/p7.webp" alt="Neck tilted out of line on a pillow that does not fit, next to a straight neck line on Pillow 3.0" loading="lazy" width="1024" height="1024"></div>
+  <div>
+   <h2>A pillow that is too high or too low keeps your neck bent all night.</h2>
+   <p class="sub">Pillow 3.0 has a centre cradle for your neck and raised edges that fill the gap at your shoulder. Back and side sleepers both get a straight line from head to spine.</p>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <h2 class="lead">Set the height yourself</h2>
+  <div class="two">
+   <div class="card"><img src="assets/p3.webp" alt="Adjustable extension layer inside the pillow" loading="lazy" width="1024" height="1024"><div><h3>Add or remove a layer</h3><p>Internal layers come out and go back in, so you tune both height and firmness. Pillow 3.0 sits at 6 to 8 cm.</p></div></div>
+   <div class="facts">
+    <div class="fact"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15c3-6 6-6 9-2s6 3 9-3"/></svg><div><b>5D zoning</b><span>Different zones for your neck, head and shoulders.</span></div></div>
+    <div class="fact"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4"/></svg><div><b>180° cervical support</b><span>Contour shaped to cradle your neck, face up or on your side.</span></div></div>
+    <div class="fact"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Memory foam</b><span>Soft and supportive, and it follows how you lie.</span></div></div>
+    <div class="fact"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg><div><b>Dust mite resistant</b><span>Hypoallergenic high density foam that resists dust mites and bacteria.</span></div></div>
+   </div>
+  </div>
+  <a class="cta" style="max-width:420px;margin-top:28px" href="https://jaserie.com/product/jaserie-pillow/">Add to cart <small>RM258</small></a>
+ </div>
+</section>
+
+<section class="cream" id="fit">
+ <div class="wrap two">
+  <div>
+   <h2>Which Jaserie pillow fits you?</h2>
+   <p class="sub">Pillow 3.0 is the firmer, taller one, made for adults 75 kg and above. Lighter than that, or buying for a child or for travel? Pick 1.0 or 2.0 from the chart.</p>
+  </div>
+  <img class="ba" style="border-radius:16px" src="assets/p1.webp" alt="Chart comparing Pillow 1.0, 2.0 and 3.0 by size, firmness, height and who each suits" loading="lazy" width="1024" height="1024">
+ </div>
+</section>
+
+<section id="reviews">
+ <div class="wrap">
+  <h2>326 Shopee buyers rate it 4.86 out of 5</h2>
+  <div class="sum">
+   <div><div class="big"><b>4.86</b><div><span class="stars">★★★★★</span><p>Based on 326 reviews on Shopee</p></div></div></div>
+   <div><div class="bar"><span>5★</span><i><b style="width:91%"></b></i><span>297</span></div><div class="bar"><span>4★</span><i><b style="width:5%"></b></i><span>17</span></div><div class="bar"><span>3★</span><i><b style="width:3%"></b></i><span>10</span></div><div class="bar"><span>2★</span><i><b style="width:0%"></b></i><span>0</span></div><div class="bar"><span>1★</span><i><b style="width:1%"></b></i><span>2</span></div></div>
+  </div>
+  <div class="rvs"><figure class="rv"><img src="https://mms.img.susercontent.com/my-11134103-7ras8-m6yryq37j3i1a0" alt="Photo from a Shopee buyer" loading="lazy" referrerpolicy="no-referrer"><blockquote>"Tested for 2 nights and so far so good. The neck support design helps with sleeping posture. So far the neck pain and back pain is reduced and it does help with promoting a good sleep."</blockquote><figcaption><span class="stars" aria-label="5 stars">★★★★★</span> t***t <em>Shopee buyer</em></figcaption></figure><figure class="rv"><img src="https://mms.img.susercontent.com/my-11134103-7rash-m670iqegjgbt8e" alt="Photo from a Shopee buyer" loading="lazy" referrerpolicy="no-referrer"><blockquote>"really really really comfortable to rest on this pillow. good"</blockquote><figcaption><span class="stars" aria-label="5 stars">★★★★★</span> k***u <em>Shopee buyer</em></figcaption></figure><figure class="rv"><img src="https://mms.img.susercontent.com/my-11134103-820l7-meebgb2vde6cf2" alt="Photo from a Shopee buyer" loading="lazy" referrerpolicy="no-referrer"><blockquote>"Deep sleep function. Easy to relax. Now whole family is using it. High recommend it."</blockquote><figcaption><span class="stars" aria-label="5 stars">★★★★★</span> p***n <em>Shopee buyer</em></figcaption></figure></div>
+  <div class="rvs rvs2"><figure class="rv nop"><blockquote>"Tested few day can easily get in sleep and next day wake up neck feel relax"</blockquote><figcaption><span class="stars" aria-label="5 stars">★★★★★</span> j***e <em>Shopee buyer</em></figcaption></figure><figure class="rv nop"><blockquote>"Good support for my neck, and shoulder pain. A pillow texture is comfortable."</blockquote><figcaption><span class="stars" aria-label="5 stars">★★★★★</span> j***3 <em>Shopee buyer</em></figcaption></figure><figure class="rv nop"><blockquote>"Now when I wake up on midnight no need to find medicine for my headche... so happy that I was not regret for choose it."</blockquote><figcaption><span class="stars" aria-label="5 stars">★★★★★</span> v***7 <em>Shopee buyer</em></figcaption></figure><figure class="rv nop"><blockquote>"I sleep so well when i use it for the first day. Finally get a pillow that fit my head."</blockquote><figcaption><span class="stars" aria-label="5 stars">★★★★★</span> t***a <em>Shopee buyer</em></figcaption></figure></div>
+  <div class="proof"><div class="vid"><video controls preload="metadata" playsinline src="https://down-zl-my.vod.susercontent.com/api/v4/11110103/mms/my-11110103-6kgck-m670p4vr7yi137.16000051739458647.mp4"></video></div><div class="wall"><img src="https://mms.img.susercontent.com/my-11134103-7ras8-m6yryq37j3i1a0" alt="Customer photo of Pillow 3.0 from t***t" loading="lazy" referrerpolicy="no-referrer"><img src="https://mms.img.susercontent.com/my-11134103-7rasi-m1o1qtqiuhwn63" alt="Customer photo of Pillow 3.0 from h***9" loading="lazy" referrerpolicy="no-referrer"><img src="https://mms.img.susercontent.com/my-11134103-7rask-m93vvcbbamusf0" alt="Customer photo of Pillow 3.0 from d***9" loading="lazy" referrerpolicy="no-referrer"><img src="https://mms.img.susercontent.com/my-11134103-820l4-mki2sjkj02kk23" alt="Customer photo of Pillow 3.0 from k***r" loading="lazy" referrerpolicy="no-referrer"><img src="https://mms.img.susercontent.com/my-11134103-7rasl-m6gqbjrwasmx8d" alt="Customer photo of Pillow 3.0 from s***9" loading="lazy" referrerpolicy="no-referrer"><img src="https://mms.img.susercontent.com/my-11134103-820lf-mwgsq2qwrkei73" alt="Customer photo of Pillow 3.0 from m***0" loading="lazy" referrerpolicy="no-referrer"><img src="https://mms.img.susercontent.com/my-11134103-820lf-mnefo0ehprew72" alt="Customer photo of Pillow 3.0 from k***f" loading="lazy" referrerpolicy="no-referrer"><img src="https://mms.img.susercontent.com/my-11134103-820l7-meebgb2vde6cf2" alt="Customer photo of Pillow 3.0 from p***n" loading="lazy" referrerpolicy="no-referrer"></div></div>
+  <p class="note">Real reviews from our Shopee store, trimmed for length. Names are partly hidden. Photos and video are from the buyers.</p>
+  <a class="cta" style="max-width:420px;margin-top:22px" href="https://jaserie.com/product/jaserie-pillow/">Add to cart <small>RM258</small></a>
+ </div>
+</section>
+
+<section class="cream">
+ <div class="wrap two">
+  <img style="border-radius:16px" src="assets/p9.webp" alt="Cool Comfort and Cloud Comfort pillowcases compared" loading="lazy" width="1024" height="1024">
+  <div>
+   <h2>Two pillowcases. Pick the one that matches how you sleep.</h2>
+   <p class="sub">Cool Comfort gives an instant cool feel and is light and breathable, good for hot sleepers and warm nights. Cloud Comfort is soft and quilted with plush padding.</p>
+  </div>
+ </div>
+</section>
+
+<section id="faq">
+ <div class="wrap" style="max-width:760px">
+  <h2>Questions people ask</h2>
+  <details open><summary>Will it be too firm or too high for me?</summary><p>Pillow 3.0 is firmer and sits 6 to 8 cm high. The removable internal layers let you change both height and firmness. It is made for adults 75 kg and above. If you are lighter, Pillow 2.0 (5 to 6 cm, softer) is the better match.</p></details>
+  <details open><summary>I sleep on my side. Does it work?</summary><p>Yes. It is built for back and side sleepers. The centre cradle supports your neck and the raised edges fill the gap between your head and shoulder.</p></details>
+  <details open><summary>How much is shipping?</summary><p>Free. Orders of RM150 and above ship free, and the pillow alone is RM258.</p></details>
+  <details><summary>Can I wash it?</summary><p>You can wash the pillowcase in cold or lukewarm water, by hand or machine. Turn it inside out and use a laundry bag. Do not hand wash or machine wash the memory foam, and keep it out of direct sunlight. Clean it with a disinfectant fabric spray and air dry it indoors.</p></details>
+  <details><summary>Which pillowcase should I choose?</summary><p>Cool Comfort for hot sleepers. Cloud Comfort if you like a plush, soft feel.</p></details>
+  <details><summary>I still have a question.</summary><p>Message us on <a href="https://wa.me/601156264992"><b>WhatsApp +6011 5626 4992</b></a> and we will reply.</p></details>
+ </div>
+</section>
+
+<section class="navy final">
+ <div class="wrap">
+  <h2>RM258 today, with a free gift bag and RM10 off this week.</h2>
+  <p>Free shipping on orders RM150 and above, so the pillow ships free.</p>
+  <a class="cta" href="https://jaserie.com/product/jaserie-pillow/">Add to cart <small>RM258</small></a>
+ </div>
+</section>
+</main>
+<footer><div class="wrap">Jaserie, Sarawak, Malaysia. Design prototype for review only. <a href="https://jaserie.com/product/jaserie-pillow/">Current live page</a></div></footer>
+
+<div class="sticky" id="sticky" aria-hidden="true">
+ <div class="p"><b>RM258</b><s>RM308</s></div>
+ <a class="cta" href="https://jaserie.com/product/jaserie-pillow/" tabindex="-1">Add to cart</a>
+</div>
+<script>
+(function(){
+ var s=document.getElementById('slides'),d=document.querySelectorAll('#dots i'),t=document.getElementById('thumbs'),im=s.querySelectorAll('img');
+ im.forEach(function(x,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Photo '+(i+1));b.innerHTML='<img src="'+x.src+'" alt="">';b.onclick=function(){s.scrollTo({left:i*s.clientWidth,behavior:'smooth'})};t.appendChild(b)});
+ var tb=t.children;
+ function upd(){var i=Math.round(s.scrollLeft/s.clientWidth);d.forEach(function(e,k){e.className=k==i?'on':''});[].forEach.call(tb,function(e,k){e.className=k==i?'on':''})}
+ s.addEventListener('scroll',upd,{passive:true});upd();
+ var st=document.getElementById('sticky'),cta=document.getElementById('mainCta'),fin=document.querySelector('.final');
+ var vis={c:true,f:false};
+ function sync(){var show=!vis.c&&!vis.f;st.classList.toggle('show',show);st.setAttribute('aria-hidden',show?'false':'true');st.querySelector('a').tabIndex=show?0:-1}
+ new IntersectionObserver(function(e){vis.c=e[0].isIntersecting;sync()}).observe(cta);
+ new IntersectionObserver(function(e){vis.f=e[0].isIntersecting;sync()}).observe(fin);
+})();
+</script>
+</body>
+</html>

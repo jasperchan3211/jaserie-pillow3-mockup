@@ -28,7 +28,8 @@ vid=get('khongjingzhou')
 video_url=vid['media']['video_url_list'][0]
 poster=vid['media']['image_url_list'][0]
 bars=''.join(f'<div class="bar"><span>{s}★</span><i><b style="width:{p}%"></b></i><span>{c}</span></div>' for s,p,c in [(5,91,297),(4,5,17),(3,3,10),(2,0,0),(1,1,2)])
+HERO_QUOTE="I sleep so well when i use it for the first day. Finally get a pillow that fit my head."
 html=open('template.html').read()
-for k,v in {'{{CARDS}}':cards,'{{CARDS2}}':cards2,'{{MINI}}':mini,'{{WALL}}':''.join(wall),'{{VIDEO}}':video_url,'{{POSTER}}':poster,'{{BARS}}':bars}.items(): html=html.replace(k,v)
+for k,v in {'{{CARDS}}':cards,'{{CARDS2}}':cards2,'{{MINI}}':mini,'{{WALL}}':''.join(wall),'{{VIDEO}}':video_url,'{{POSTER}}':poster,'{{BARS}}':bars,'{{HERO_QUOTE}}':HERO_QUOTE,'{{HERO_WHO}}':mask('teddyluvmilktea')}.items(): html=html.replace(k,v)
 open('index.html','w').write(html)
 print(mini[:300])

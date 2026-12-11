@@ -28,9 +28,9 @@ h2{font-size:clamp(26px,6.6vw,38px);margin-bottom:12px}
 h3{font-size:19px;letter-spacing:-.015em;line-height:1.2}
 .sub{color:var(--mute);font-size:17px}
 /* hero */
-.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding:0 0 28px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding:0 18px 28px}
 .bhead,.bbody,.gal{min-width:0}
-.hero{grid-template-areas:'head' 'gal' 'body'}
+.hero{grid-template-areas:'head' 'gal' 'body' 'ugc'}
 .bhead{grid-area:head;padding-top:16px}.gal{grid-area:gal}.bbody{grid-area:body}
 .gal{position:relative;margin:0 -18px}
 .slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:#eef0f7}
@@ -161,19 +161,48 @@ footer a{font-weight:700;color:var(--navy)}
 .faces{display:flex;flex:none}
 .faces img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #fff;margin-left:-10px;background:#eee}
 .faces img:first-child{margin-left:0}
-.ugs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 18px;margin:0 -18px;padding:0 18px 10px;scrollbar-width:none}
-.ugs::-webkit-scrollbar{display:none}
-.ug{flex:0 0 min(62vw,260px);scroll-snap-align:start;position:relative;border-radius:var(--r);overflow:hidden;background:#eee;aspect-ratio:4/5}
-.ug img,.ug video{width:100%;height:100%;object-fit:cover}
-.ug figcaption{position:absolute;left:8px;bottom:8px;background:#000a;color:#fff;font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px}
-.ugstrip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:560px;margin:0 auto 28px}
-.ugstrip img{aspect-ratio:4/5;object-fit:cover;width:100%;border-radius:12px}
+
+/* ugc video row (under gallery) */
+.ugcrow{grid-area:ugc;min-width:0;margin-top:6px}
+.eb{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#b6410a}
+.vwrap{position:relative;margin-top:12px}
+.vcs{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -18px;padding:0 18px;scroll-padding:0 18px}
+.vcs::-webkit-scrollbar{display:none}
+.vc{flex:0 0 min(40vw,168px);aspect-ratio:9/16;border-radius:16px;overflow:hidden;position:relative;background:#e9edf5;scroll-snap-align:start;isolation:isolate}
+.vc video{width:100%;height:100%;object-fit:cover;display:block}
+.mute{position:absolute;right:8px;bottom:8px;width:36px;height:36px;border-radius:50%;border:0;background:#101350c7;color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.mute::before{content:"";position:absolute;inset:-6px}
+.mute:focus-visible,.snext:focus-visible,.sprev:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.mute .on{display:none}.mute[aria-pressed=true] .on{display:block}.mute[aria-pressed=true] .off{display:none}
+.snext,.sprev{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:0;background:#fff;color:var(--navy);box-shadow:0 4px 16px #10135033;display:grid;place-items:center;cursor:pointer;z-index:2;padding:0;transition:opacity .2s}
+.snext{right:4px}.sprev{left:4px}
+.snext[hidden],.sprev[hidden],.hwrap .snext[hidden],.hwrap .sprev[hidden]{display:none!important}
+.hq{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.hq blockquote{font-size:17px;font-weight:500;margin:6px 0 6px;line-height:1.5}
+.hq figcaption{font-size:13px;font-weight:600;color:var(--mute)}
+/* happy users strip */
+.happy{padding:56px 0 52px;text-align:center;overflow:hidden}
+.happy h2{max-width:700px;margin:8px auto 10px;text-wrap:balance}
+.happy .sub{max-width:520px;margin:0 auto}
+.hwrap{position:relative;margin-top:30px}
+.hs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 18px 10px;scroll-padding:0 18px;text-align:left}
+.hs::-webkit-scrollbar{display:none}
+.hp{flex:0 0 min(58vw,232px);aspect-ratio:3/4;border-radius:18px;overflow:hidden;scroll-snap-align:start;background:#e9edf5}
+.hp img{width:100%;height:100%;object-fit:cover}
+.happy .note{margin-top:10px}
+.happy .cta{max-width:420px;margin:22px auto 0}
+.hwrap .sprev,.hwrap .snext{display:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media (min-width:860px){
  body{padding-bottom:0}
- .hero{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-areas:'gal head' 'gal body';grid-template-rows:auto 1fr;column-gap:48px;row-gap:0;padding:32px 0 56px;align-items:start}
+ .hero{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-areas:'gal head' 'gal body' 'ugc body';grid-template-rows:auto auto 1fr;column-gap:48px;row-gap:0;padding:32px 18px 56px;align-items:start}
  .bhead{padding-top:0}.bbody{padding-top:0}
- .gal{margin:0;position:sticky;top:20px}
+ .gal{margin:0}
+ .ugcrow{margin-top:18px;align-self:start}
+ .vcs{margin:0;padding:0}
+ .vc{flex:0 0 calc((100% - 30px)/3.4)}
+ .hwrap .sprev,.hwrap .snext{display:grid}
+ .hs{padding-left:max(18px,calc((100vw - 1120px)/2 + 18px))}
  .slides{border-radius:20px}
  .dots{display:none}
  .thumbs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:10px}
@@ -192,8 +221,6 @@ footer a{font-weight:700;color:var(--navy)}
  .reels{margin:28px 0 0;padding:0}
  .reel{flex:0 0 300px}
  .minis{grid-template-columns:1fr}
- .ugs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0;padding:0;overflow:visible}
- .ug{flex:none}
 }
 </style>
 </head>
@@ -244,22 +271,31 @@ footer a{font-weight:700;color:var(--navy)}
    <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-12 7l-5 1 1-4a8 8 0 1 1 16-4z"/></svg>Questions? <a href="https://wa.me/601156264992"><b>WhatsApp us</b></a></div>
   </div>
 
-  <a class="seen" href="#happy"><span class="faces"><img src="assets/u_hui1.webp" alt="" width="40" height="40"><img src="assets/ugc1.webp" alt="" width="40" height="40"><img src="assets/u_till1.webp" alt="" width="40" height="40"><img src="assets/ugc2.webp" alt="" width="40" height="40"></span><span>See real people sleeping on it</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></a>
+  <a class="seen" href="#happy"><span class="faces"><img src="assets/happy1.webp" alt="" width="40" height="40"><img src="assets/happy2.webp" alt="" width="40" height="40"><img src="assets/happy3.webp" alt="" width="40" height="40"><img src="assets/happy4.webp" alt="" width="40" height="40"></span><span>See real people sleeping on it</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></a>
 
   <div class="minis" id="mini">
    <div class="mini"><span class="stars">★★★★★</span><p>"The neck support design helps with sleeping posture. So far the neck pain and back pain is reduced."</p><small>t***t, verified buyer</small></div><div class="mini"><span class="stars">★★★★★</span><p>"Tested few day can easily get in sleep and next day wake up neck feel relax"</p><small>j***e, verified buyer</small></div><div class="mini"><span class="stars">★★★★★</span><p>"Good support for my neck, and shoulder pain."</p><small>j***3, verified buyer</small></div>
    <a href="#reviews">Read all 326 reviews and see customer photos</a>
   </div>
  </div>
+
+ <div class="ugcrow" id="ugcrow">
+  <p class="eb">Real people, real nights</p>
+  <div class="vwrap"><div class="vcs" id="vcs"><figure class="vc"><video muted loop playsinline preload="none" poster="assets/ugcv1.webp" data-src="assets/ugcv1.mp4" aria-label="Woman unfolding the light blue pillow on her bed, then lying down on it"></video><button class="mute" type="button" aria-pressed="false" aria-label="Turn sound on"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="off"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6M21 9l-5 6"/></g><g class="on"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></g></svg></button></figure><figure class="vc"><video muted loop playsinline preload="none" poster="assets/ugcv2.webp" data-src="assets/ugcv2.mp4" aria-label="Woman smiling with a thumbs up in front of a light blue pillow"></video><button class="mute" type="button" aria-pressed="false" aria-label="Turn sound on"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="off"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6M21 9l-5 6"/></g><g class="on"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></g></svg></button></figure><figure class="vc"><video muted loop playsinline preload="none" poster="assets/ugcv3.webp" data-src="assets/ugcv3.mp4" aria-label="Woman asleep on the light blue pillow after a night at home"></video><button class="mute" type="button" aria-pressed="false" aria-label="Turn sound on"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="off"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6M21 9l-5 6"/></g><g class="on"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></g></svg></button></figure><figure class="vc"><video muted loop playsinline preload="none" poster="assets/ugcv4.webp" data-src="assets/ugcv4.mp4" aria-label="Woman in a tudong sleeping on her side on the light blue pillow"></video><button class="mute" type="button" aria-pressed="false" aria-label="Turn sound on"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="off"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6M21 9l-5 6"/></g><g class="on"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></g></svg></button></figure><figure class="vc"><video muted loop playsinline preload="none" poster="assets/ugcv5.webp" data-src="assets/ugcv5.mp4" aria-label="Close view of a woman sleeping peacefully on the light blue pillow"></video><button class="mute" type="button" aria-pressed="false" aria-label="Turn sound on"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="off"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6M21 9l-5 6"/></g><g class="on"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></g></svg></button></figure></div><button class="snext" type="button" id="vnext" aria-label="Next videos"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div>
+  <figure class="hq"><span class="stars" aria-label="5 stars">★★★★★</span><blockquote>"I sleep so well when i use it for the first day. Finally get a pillow that fit my head."</blockquote><figcaption>t***a, verified buyer</figcaption></figure>
+ </div>
 </div>
 
-<section id="happy">
+<section class="happy" id="happy">
  <div class="wrap">
-  <h2 class="lead">Real people, asleep on Pillow 3.0</h2>
-  <p class="sub" style="max-width:640px;margin:-8px 0 22px">Their first nights on Pillow 3.0.</p>
-  <div class="ugs"><figure class="ug"><img src="assets/ugc2.webp" alt="Woman in a tudong lying on her side on the light blue pillow" loading="lazy" width="600" height="750"></figure><figure class="ug"><img src="assets/u_hui1.webp" alt="Woman resting her cheek on the light blue pillow" loading="lazy" width="600" height="750"></figure><figure class="ug"><img src="assets/ugc1.webp" alt="Woman smiling with a thumbs up in front of her light blue Pillow 3.0" loading="lazy" width="600" height="750"></figure><figure class="ug"><img src="assets/ugc3.webp" alt="Woman in a pink shirt asleep on the light blue pillow" loading="lazy" width="600" height="750"></figure><figure class="ug"><video autoplay muted loop playsinline preload="metadata" poster="assets/ugc_clip_poster.jpg" src="assets/ugc_clip.mp4" aria-label="Woman waking up and rolling onto the light blue pillow"></video></figure><figure class="ug"><img src="assets/u_hui2.webp" alt="Woman asleep on her back on the light blue pillow" loading="lazy" width="600" height="750"></figure><figure class="ug"><img src="assets/u_till1.webp" alt="Woman giving a thumbs up in bed next to her light blue pillow" loading="lazy" width="600" height="750"></figure><figure class="ug"><img src="assets/u_hui3.webp" alt="Woman hugging the light blue pillow and waving" loading="lazy" width="600" height="750"></figure><figure class="ug"><img src="assets/u_till2.webp" alt="Woman resting her head on the light blue pillow" loading="lazy" width="600" height="750"></figure></div>
+  <p class="eb">4.9 out of 5 from 326 reviews</p>
+  <h2>Happy sleepers on Pillow 3.0</h2>
+  <p class="sub">A few of the people who sleep on the light blue pillow.</p>
+ </div>
+ <div class="hwrap"><div class="hs" id="hs"><figure class="hp"><img src="assets/happy1.webp" alt="Woman with a thumbs up and a smile, light blue pillow behind her" loading="lazy" width="600" height="800"></figure><figure class="hp"><img src="assets/happy2.webp" alt="Woman asleep on the light blue pillow" loading="lazy" width="600" height="800"></figure><figure class="hp"><img src="assets/happy3.webp" alt="Woman smiling and hugging the light blue pillow" loading="lazy" width="600" height="800"></figure><figure class="hp"><img src="assets/happy4.webp" alt="Woman in a tudong resting on the light blue pillow" loading="lazy" width="600" height="800"></figure><figure class="hp"><img src="assets/happy5.webp" alt="Woman smiling with her cheek on the light blue pillow" loading="lazy" width="600" height="800"></figure><figure class="hp"><img src="assets/happy6.webp" alt="Woman resting her head on the light blue pillow, smiling" loading="lazy" width="600" height="800"></figure></div><button class="sprev" type="button" id="hprev" aria-label="Previous photos" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><button class="snext" type="button" id="hnext" aria-label="Next photos"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div>
+ <div class="wrap">
   <p class="note">Pillow shown with the Cool Comfort pillowcase.</p>
-  <a class="cta" style="max-width:420px;margin-top:22px" href="https://jaserie.com/product/jaserie-pillow/">Add to cart <small>RM258</small></a>
+  <a class="cta" href="https://jaserie.com/product/jaserie-pillow/">Add to cart <small>RM258</small></a>
  </div>
 </section>
 
@@ -391,7 +427,7 @@ footer a{font-weight:700;color:var(--navy)}
 
 <section class="navy final">
  <div class="wrap">
-  <div class="ugstrip"><img src="assets/u_hui2.webp" alt="Woman asleep on her back on the light blue pillow" loading="lazy" width="600" height="750"><img src="assets/ugc1.webp" alt="Woman smiling with a thumbs up in front of her light blue Pillow 3.0" loading="lazy" width="600" height="750"><img src="assets/u_hui3.webp" alt="Woman hugging the light blue pillow and waving" loading="lazy" width="600" height="750"><img src="assets/ugc3.webp" alt="Woman in a pink shirt asleep on the light blue pillow" loading="lazy" width="600" height="750"></div>
+  
   <h2>RM258 today, with a free gift bag and RM10 off this week.</h2>
   <p>Free shipping on orders RM150 and above, so the pillow ships free.</p>
   <a class="cta" href="https://jaserie.com/product/jaserie-pillow/">Add to cart <small>RM258</small></a>
@@ -416,6 +452,32 @@ footer a{font-weight:700;color:var(--navy)}
  function sync(){var show=!vis.c&&!vis.f;st.classList.toggle('show',show);st.setAttribute('aria-hidden',show?'false':'true');st.querySelector('a').tabIndex=show?0:-1}
  new IntersectionObserver(function(e){vis.c=e[0].isIntersecting;sync()}).observe(cta);
  new IntersectionObserver(function(e){vis.f=e[0].isIntersecting;sync()}).observe(fin);
+})();
+</script>
+<script>
+(function(){
+ var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ var vs=[].slice.call(document.querySelectorAll('.vc video'));
+ function load(v){if(!v.src){v.src=v.dataset.src}}
+ var near=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){load(e.target);near.unobserve(e.target)}})},{rootMargin:'300px 300px'});
+ var view=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting&&!rm){load(v);var p=v.play();if(p&&p.catch)p.catch(function(){})}else{v.pause()}})},{threshold:.55});
+ vs.forEach(function(v){near.observe(v);view.observe(v);
+  v.parentNode.addEventListener('click',function(ev){if(ev.target.closest('.mute'))return;if(v.paused){load(v);v.play().catch(function(){})}else{v.pause()}});
+ });
+ [].forEach.call(document.querySelectorAll('.mute'),function(b){b.addEventListener('click',function(){
+  var v=b.parentNode.querySelector('video'),on=v.muted;
+  vs.forEach(function(o){o.muted=true;o.parentNode.querySelector('.mute').setAttribute('aria-pressed','false');o.parentNode.querySelector('.mute').setAttribute('aria-label','Turn sound on')});
+  if(on){v.muted=false;b.setAttribute('aria-pressed','true');b.setAttribute('aria-label','Turn sound off')}
+ })});
+ document.addEventListener('visibilitychange',function(){if(document.hidden)vs.forEach(function(v){v.pause()})});
+ function arrows(sc,nx,pv){
+  function upd(){var max=sc.scrollWidth-sc.clientWidth-4;nx.hidden=sc.scrollLeft>=max;if(pv)pv.hidden=sc.scrollLeft<=4}
+  nx.addEventListener('click',function(){sc.scrollBy({left:sc.clientWidth*.7,behavior:'smooth'})});
+  if(pv)pv.addEventListener('click',function(){sc.scrollBy({left:-sc.clientWidth*.7,behavior:'smooth'})});
+  sc.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();
+ }
+ arrows(document.getElementById('vcs'),document.getElementById('vnext'),null);
+ arrows(document.getElementById('hs'),document.getElementById('hnext'),document.getElementById('hprev'));
 })();
 </script>
 <script>

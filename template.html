@@ -117,13 +117,11 @@ section{padding:56px 0}
 .vgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 .vmain{border-radius:var(--r);overflow:hidden;background:#000;max-width:420px}
 .vmain video{width:100%;aspect-ratio:1/1;object-fit:cover}
-.reels{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:22px -18px 0;padding:0 18px 8px;scrollbar-width:none}
+/* reels (native cards) */
+.reels{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:22px -18px 0;padding:0 18px 4px;scroll-padding:0 18px}
 .reels::-webkit-scrollbar{display:none}
-.reel{flex:0 0 min(300px,78vw);scroll-snap-align:start;background:#fff;border-radius:var(--r);overflow:hidden;min-height:420px;position:relative}
-.reel iframe{width:100%;height:520px;border:0;display:block}
-.reel iframe,.reel blockquote{position:relative;z-index:1;background:#fff}
-.reelph{z-index:0;position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;text-align:center;color:var(--ink);font-weight:700;font-size:15px}
-.reelph a{color:var(--navy)}
+.reels .vc{flex:0 0 min(54vw,214px);background:#1b1f6b}
+.igmore{display:inline-block;margin-top:14px;color:#cfd3f3;font-weight:700;font-size:15px;text-decoration:underline;text-underline-offset:3px;padding:8px 0}
 .vcap{color:#cfd3f3;font-size:15px;margin-top:10px;max-width:420px}
 /* detail blocks */
 .fig{border-radius:var(--r);background:#fff;border:1px solid var(--line);overflow:hidden}
@@ -219,7 +217,7 @@ footer a{font-weight:700;color:var(--navy)}
  .sticky{display:none}
  .vgrid{grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:36px;align-items:center}
  .reels{margin:28px 0 0;padding:0}
- .reel{flex:0 0 300px}
+ .reels .vc{flex:0 0 214px}
  .minis{grid-template-columns:1fr}
 }
 </style>
@@ -335,13 +333,10 @@ footer a{font-weight:700;color:var(--navy)}
   <h2 class="lead">See it before you buy</h2>
   <div class="vgrid">
    <div><div class="vmain"><video controls preload="none" playsinline poster="assets/l_video_poster.jpg" src="assets/l_video.mp4"></video></div><p class="vcap">The pillow video from our product page, 6 seconds.</p></div>
-   <p class="sub" style="color:#cfd3f3">Short reels from our Instagram, @jaserie_sleep. Swipe for more.</p>
+   <p class="sub" style="color:#cfd3f3">Short clips from our own Instagram, @jaserie_sleep. Swipe for more.</p>
   </div>
-  <div class="reels" id="reels">
-   <div class="reel"><div class="reelph"><span>Loading reel…</span><a href="https://www.instagram.com/reel/CzYVxU0vnQf/" target="_blank" rel="noopener">Open on Instagram</a></div><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/CzYVxU0vnQf/?utm_source=ig_embed" data-instgrm-version="14" style="background:#fff;border:0;margin:0;min-width:0;width:100%"></blockquote></div>
-   <div class="reel"><div class="reelph"><span>Loading reel…</span><a href="https://www.instagram.com/reel/CzvgBtuPKOE/" target="_blank" rel="noopener">Open on Instagram</a></div><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/CzvgBtuPKOE/?utm_source=ig_embed" data-instgrm-version="14" style="background:#fff;border:0;margin:0;min-width:0;width:100%"></blockquote></div>
-   <div class="reel"><div class="reelph"><span>Loading reel…</span><a href="https://www.instagram.com/reel/Cz8YCwTPJk7/" target="_blank" rel="noopener">Open on Instagram</a></div><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/Cz8YCwTPJk7/?utm_source=ig_embed" data-instgrm-version="14" style="background:#fff;border:0;margin:0;min-width:0;width:100%"></blockquote></div>
-  </div>
+  <div class="reels" id="reels"><figure class="vc"><video muted loop playsinline preload="none" poster="assets/ig1.webp" data-src="assets/ig1.mp4" aria-label="Unboxing the Jaserie pillow and pressing the memory foam"></video><button class="mute" type="button" aria-pressed="false" aria-label="Turn sound on"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="off"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6M21 9l-5 6"/></g><g class="on"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></g></svg></button></figure><figure class="vc"><video muted loop playsinline preload="none" poster="assets/ig2.webp" data-src="assets/ig2.mp4" aria-label="Woman in zebra-print pyjamas lying on the light blue pillow"></video><button class="mute" type="button" aria-pressed="false" aria-label="Turn sound on"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="off"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6M21 9l-5 6"/></g><g class="on"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></g></svg></button></figure><figure class="vc"><video muted loop playsinline preload="none" poster="assets/ig3.webp" data-src="assets/ig3.mp4" aria-label="Rolling the pillow up tight, then watching it spring back"></video><button class="mute" type="button" aria-pressed="false" aria-label="Turn sound on"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="off"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6M21 9l-5 6"/></g><g class="on"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></g></svg></button></figure></div>
+  <a class="igmore" href="https://www.instagram.com/jaserie_sleep/" target="_blank" rel="noopener">More on our Instagram</a>
  </div>
 </section>
 
@@ -479,11 +474,6 @@ footer a{font-weight:700;color:var(--navy)}
  arrows(document.getElementById('vcs'),document.getElementById('vnext'),null);
  arrows(document.getElementById('hs'),document.getElementById('hnext'),document.getElementById('hprev'));
 })();
-</script>
-<script>
-(function(){var r=document.getElementById('reels'),done=false;
-function load(){if(done)return;done=true;var s=document.createElement('script');s.async=true;s.src='https://www.instagram.com/embed.js';s.onload=function(){window.instgrm&&window.instgrm.Embeds.process()};document.body.appendChild(s)}
-new IntersectionObserver(function(e,o){if(e[0].isIntersecting){load();o.disconnect()}},{rootMargin:'400px'}).observe(r)})();
 </script>
 </body>
 </html>

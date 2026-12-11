@@ -16,12 +16,12 @@ quotes=[
 IMG=''
 def card(u,t,i):
     x=get(u); imgs=x['media']['image_url_list']
-    ph=f'<img src="{imgs[i]}" alt="Photo from a Shopee buyer" loading="lazy" referrerpolicy="no-referrer">' if i is not None else ''
-    return f'<figure class="rv{" nop" if i is None else ""}">{ph}<blockquote>"{t}"</blockquote><figcaption><span class="stars" aria-label="5 stars">★★★★★</span> {mask(u)} <em>Shopee buyer</em></figcaption></figure>'
+    ph=f'<img src="{imgs[i]}" alt="Photo from a verified buyer" loading="lazy" referrerpolicy="no-referrer">' if i is not None else ''
+    return f'<figure class="rv{" nop" if i is None else ""}">{ph}<blockquote>"{t}"</blockquote><figcaption><span class="stars" aria-label="5 stars">★★★★★</span> {mask(u)} <em>Verified buyer</em></figcaption></figure>'
 cards=''.join(card(u,t,i) for u,t,i in quotes[:3])
 cards2=''.join(card(u,t,i) for u,t,i in quotes[3:])
 mini_q=[('terencekit',"The neck support design helps with sleeping posture. So far the neck pain and back pain is reduced."),('jeffrey_lee',"Tested few day can easily get in sleep and next day wake up neck feel relax"),('janetan303',"Good support for my neck, and shoulder pain.")]
-mini=''.join(f'<div class="mini"><span class="stars">★★★★★</span><p>"{t}"</p><small>{mask(u)}, Shopee buyer</small></div>' for u,t in mini_q)
+mini=''.join(f'<div class="mini"><span class="stars">★★★★★</span><p>"{t}"</p><small>{mask(u)}, verified buyer</small></div>' for u,t in mini_q)
 wall_urls=[('terencekit',1),('harper9899',0),('drwong59',0),('kaffir',1),('stephanielow199',0),('matttex9410',0),('kangmf',0),('profsirvelan2',1)]
 wall=[f'<img src="{get(u)["media"]["image_url_list"][i]}" alt="Customer photo of Pillow 3.0 from {mask(u)}" loading="lazy" referrerpolicy="no-referrer">' for u,i in wall_urls]
 vid=get('khongjingzhou')

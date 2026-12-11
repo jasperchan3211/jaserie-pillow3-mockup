@@ -111,6 +111,28 @@ section{padding:56px 0}
 .vid{margin-top:22px;border-radius:var(--r);overflow:hidden;background:#000;max-width:360px}
 .vid video{width:100%;max-height:520px}
 .note{font-size:13px;color:var(--mute);margin-top:14px}
+/* video */
+.vsec .lead{max-width:640px}
+.vgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.vmain{border-radius:var(--r);overflow:hidden;background:#000;max-width:420px}
+.vmain video{width:100%;aspect-ratio:1/1;object-fit:cover}
+.reels{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:22px -18px 0;padding:0 18px 8px;scrollbar-width:none}
+.reels::-webkit-scrollbar{display:none}
+.reel{flex:0 0 min(300px,78vw);scroll-snap-align:start;background:#fff;border-radius:var(--r);overflow:hidden;min-height:420px;position:relative}
+.reel iframe{width:100%;height:520px;border:0;display:block}
+.reel iframe,.reel blockquote{position:relative;z-index:1;background:#fff}
+.reelph{z-index:0;position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;text-align:center;color:var(--ink);font-weight:700;font-size:15px}
+.reelph a{color:var(--navy)}
+.vcap{color:#cfd3f3;font-size:15px;margin-top:10px;max-width:420px}
+/* detail blocks */
+.fig{border-radius:var(--r);background:#fff;border:1px solid var(--line);overflow:hidden}
+.fig img{width:100%}
+.fig figcaption{padding:12px 16px 14px;font-size:14px;color:var(--mute);font-weight:500}
+.spec{display:grid;grid-template-columns:minmax(0,1fr);gap:0;border-top:1px solid var(--line);margin-top:8px}
+.spec div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px}
+.spec dt{font-weight:700;color:var(--navy)}
+.spec dd{color:#3b4060}
+.stack{display:grid;gap:16px}
 /* faq */
 details{border-bottom:1px solid var(--line);padding:2px 0}
 summary{cursor:pointer;list-style:none;font-weight:700;font-size:17px;padding:18px 36px 18px 0;position:relative;color:var(--navy);min-height:48px}
@@ -152,6 +174,9 @@ footer a{font-weight:700;color:var(--navy)}
  .proof{grid-template-columns:280px minmax(0,1fr);gap:24px;align-items:start}
  .wall{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:22px}
  .sticky{display:none}
+ .vgrid{grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:36px;align-items:center}
+ .reels{margin:28px 0 0;padding:0}
+ .reel{flex:0 0 300px}
  .minis{grid-template-columns:1fr}
 }
 </style>
@@ -180,7 +205,7 @@ footer a{font-weight:700;color:var(--navy)}
  </div>
 
  <div class="bhead">
-  <a class="rating" href="#reviews"><span class="stars">★★★★★</span><b>4.86</b><u>326 Shopee reviews</u></a>
+  <a class="rating" href="#reviews"><span class="stars">★★★★★</span><b>4.9</b><u>326 reviews</u></a>
   <h1>Wake up without neck pain. Adjust the height to fit you.</h1>
   <p class="sub">Jaserie Deep Sleep Pillow 3.0. Memory foam with removable layers, so you set the height and firmness yourself.</p>
  </div>
@@ -204,7 +229,7 @@ footer a{font-weight:700;color:var(--navy)}
   </div>
 
   <div class="minis" id="mini">
-   <div class="mini"><span class="stars">★★★★★</span><p>"The neck support design helps with sleeping posture. So far the neck pain and back pain is reduced."</p><small>t***t, Shopee buyer</small></div><div class="mini"><span class="stars">★★★★★</span><p>"Tested few day can easily get in sleep and next day wake up neck feel relax"</p><small>j***e, Shopee buyer</small></div><div class="mini"><span class="stars">★★★★★</span><p>"Good support for my neck, and shoulder pain."</p><small>j***3, Shopee buyer</small></div>
+   <div class="mini"><span class="stars">★★★★★</span><p>"The neck support design helps with sleeping posture. So far the neck pain and back pain is reduced."</p><small>t***t, verified buyer</small></div><div class="mini"><span class="stars">★★★★★</span><p>"Tested few day can easily get in sleep and next day wake up neck feel relax"</p><small>j***e, verified buyer</small></div><div class="mini"><span class="stars">★★★★★</span><p>"Good support for my neck, and shoulder pain."</p><small>j***3, verified buyer</small></div>
    <a href="#reviews">Read all 326 reviews and see customer photos</a>
   </div>
  </div>
@@ -218,13 +243,17 @@ footer a{font-weight:700;color:var(--navy)}
    <p class="sub">Pillow 3.0 has a centre cradle for your neck and raised edges that fill the gap at your shoulder. Back and side sleepers both get a straight line from head to spine.</p>
   </div>
  </div>
+ <div class="wrap two" style="margin-top:32px;align-items:start">
+  <figure class="fig"><img src="assets/l_curve.webp" alt="Three neck X-rays: normal curve, straight neck and reverse arch" loading="lazy" width="1024" height="922"><figcaption>What you want is the normal curve on the left. A straight neck or reverse arch is what a poorly fitting pillow can push you toward.</figcaption></figure>
+  <figure class="fig"><img src="assets/l_compare.webp" alt="Jaserie C-shaped pillow follows the neck curve while a flat normal pillow leaves it unsupported" loading="lazy" width="1024" height="759"><figcaption>The C-shaped contour follows the natural curve of your neck. A flat pillow leaves a gap and lets your head tilt.</figcaption></figure>
+ </div>
 </section>
 
 <section>
  <div class="wrap">
   <h2 class="lead">Set the height yourself</h2>
   <div class="two">
-   <div class="card"><img src="assets/p3.webp" alt="Adjustable extension layer inside the pillow" loading="lazy" width="1024" height="1024"><div><h3>Add or remove a layer</h3><p>Internal layers come out and go back in, so you tune both height and firmness. Pillow 3.0 sits at 6 to 8 cm.</p></div></div>
+   <div class="card"><img src="assets/l_layer.webp" alt="The removable extension layer pulled out of the pillow" loading="lazy" width="1024" height="1024"><div><h3>Add or remove a layer</h3><p>Slide the extension into the back of the pillow for a firmer, higher feel. Take it out for a softer one. Pillow 3.0 sits at 6 to 8 cm.</p></div></div>
    <div class="facts">
     <div class="fact"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15c3-6 6-6 9-2s6 3 9-3"/></svg><div><b>5D zoning</b><span>Different zones for your neck, head and shoulders.</span></div></div>
     <div class="fact"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4"/></svg><div><b>180° cervical support</b><span>Contour shaped to cradle your neck, face up or on your side.</span></div></div>
@@ -232,7 +261,33 @@ footer a{font-weight:700;color:var(--navy)}
     <div class="fact"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg><div><b>Dust mite resistant</b><span>Hypoallergenic high density foam that resists dust mites and bacteria.</span></div></div>
    </div>
   </div>
+  <figure class="fig" style="margin-top:32px;max-width:760px"><img src="assets/l_zones.webp" alt="Diagram of the pillow zones: neck support, headrest, spinal relief, side support and the adjustment extension" loading="lazy" width="1187" height="1100"><figcaption>The five zones: neck support, headrest, spinal relief, side support and the adjustment extension.</figcaption></figure>
   <a class="cta" style="max-width:420px;margin-top:28px" href="https://jaserie.com/product/jaserie-pillow/">Add to cart <small>RM258</small></a>
+ </div>
+</section>
+
+<section class="navy vsec" id="video">
+ <div class="wrap">
+  <h2 class="lead">See it before you buy</h2>
+  <div class="vgrid">
+   <div><div class="vmain"><video controls preload="none" playsinline poster="assets/l_video_poster.jpg" src="assets/l_video.mp4"></video></div><p class="vcap">The pillow video from our product page, 6 seconds.</p></div>
+   <p class="sub" style="color:#cfd3f3">Short reels from our Instagram, @jaserie_sleep. Swipe for more.</p>
+  </div>
+  <div class="reels" id="reels">
+   <div class="reel"><div class="reelph"><span>Loading reel…</span><a href="https://www.instagram.com/reel/CzYVxU0vnQf/" target="_blank" rel="noopener">Open on Instagram</a></div><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/CzYVxU0vnQf/?utm_source=ig_embed" data-instgrm-version="14" style="background:#fff;border:0;margin:0;min-width:0;width:100%"></blockquote></div>
+   <div class="reel"><div class="reelph"><span>Loading reel…</span><a href="https://www.instagram.com/reel/CzvgBtuPKOE/" target="_blank" rel="noopener">Open on Instagram</a></div><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/CzvgBtuPKOE/?utm_source=ig_embed" data-instgrm-version="14" style="background:#fff;border:0;margin:0;min-width:0;width:100%"></blockquote></div>
+   <div class="reel"><div class="reelph"><span>Loading reel…</span><a href="https://www.instagram.com/reel/Cz8YCwTPJk7/" target="_blank" rel="noopener">Open on Instagram</a></div><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/Cz8YCwTPJk7/?utm_source=ig_embed" data-instgrm-version="14" style="background:#fff;border:0;margin:0;min-width:0;width:100%"></blockquote></div>
+  </div>
+ </div>
+</section>
+
+<section id="sleep">
+ <div class="wrap two">
+  <img class="ba" src="assets/l_sleep.webp" alt="Back sleeping and side sleeping positions on the pillow" loading="lazy" width="1501" height="1500">
+  <div>
+   <h2>Back or side, your neck stays in line.</h2>
+   <p class="sub">On your back, the centre cradle holds the natural curve of your neck. On your side, the raised edge fills the gap between your head and shoulder so the spine stays level.</p>
+  </div>
  </div>
 </section>
 
@@ -248,15 +303,15 @@ footer a{font-weight:700;color:var(--navy)}
 
 <section id="reviews">
  <div class="wrap">
-  <h2>326 Shopee buyers rate it 4.86 out of 5</h2>
+  <h2>326 verified buyers rate it 4.9 out of 5</h2>
   <div class="sum">
-   <div><div class="big"><b>4.86</b><div><span class="stars">★★★★★</span><p>Based on 326 reviews on Shopee</p></div></div></div>
+   <div><div class="big"><b>4.9</b><div><span class="stars">★★★★★</span><p>Based on 326 reviews</p></div></div></div>
    <div><div class="bar"><span>5★</span><i><b style="width:91%"></b></i><span>297</span></div><div class="bar"><span>4★</span><i><b style="width:5%"></b></i><span>17</span></div><div class="bar"><span>3★</span><i><b style="width:3%"></b></i><span>10</span></div><div class="bar"><span>2★</span><i><b style="width:0%"></b></i><span>0</span></div><div class="bar"><span>1★</span><i><b style="width:1%"></b></i><span>2</span></div></div>
   </div>
-  <div class="rvs"><figure class="rv"><img src="https://mms.img.susercontent.com/my-11134103-7ras8-m6yryq37j3i1a0" alt="Photo from a Shopee buyer" loading="lazy" referrerpolicy="no-referrer"><blockquote>"Tested for 2 nights and so far so good. The neck support design helps with sleeping posture. So far the neck pain and back pain is reduced and it does help with promoting a good sleep."</blockquote><figcaption><span class="stars" aria-label="5 stars">★★★★★</span> t***t <em>Shopee buyer</em></figcaption></figure><figure class="rv"><img src="https://mms.img.susercontent.com/my-11134103-7rash-m670iqegjgbt8e" alt="Photo from a Shopee buyer" loading="lazy" referrerpolicy="no-referrer"><blockquote>"really really really comfortable to rest on this pillow. good"</blockquote><figcaption><span class="stars" aria-label="5 stars">★★★★★</span> k***u <em>Shopee buyer</em></figcaption></figure><figure class="rv"><img src="https://mms.img.susercontent.com/my-11134103-820l7-meebgb2vde6cf2" alt="Photo from a Shopee buyer" loading="lazy" referrerpolicy="no-referrer"><blockquote>"Deep sleep function. Easy to relax. Now whole family is using it. High recommend it."</blockquote><figcaption><span class="stars" aria-label="5 stars">★★★★★</span> p***n <em>Shopee buyer</em></figcaption></figure></div>
-  <div class="rvs rvs2"><figure class="rv nop"><blockquote>"Tested few day can easily get in sleep and next day wake up neck feel relax"</blockquote><figcaption><span class="stars" aria-label="5 stars">★★★★★</span> j***e <em>Shopee buyer</em></figcaption></figure><figure class="rv nop"><blockquote>"Good support for my neck, and shoulder pain. A pillow texture is comfortable."</blockquote><figcaption><span class="stars" aria-label="5 stars">★★★★★</span> j***3 <em>Shopee buyer</em></figcaption></figure><figure class="rv nop"><blockquote>"Now when I wake up on midnight no need to find medicine for my headche... so happy that I was not regret for choose it."</blockquote><figcaption><span class="stars" aria-label="5 stars">★★★★★</span> v***7 <em>Shopee buyer</em></figcaption></figure><figure class="rv nop"><blockquote>"I sleep so well when i use it for the first day. Finally get a pillow that fit my head."</blockquote><figcaption><span class="stars" aria-label="5 stars">★★★★★</span> t***a <em>Shopee buyer</em></figcaption></figure></div>
+  <div class="rvs"><figure class="rv"><img src="https://mms.img.susercontent.com/my-11134103-7ras8-m6yryq37j3i1a0" alt="Photo from a verified buyer" loading="lazy" referrerpolicy="no-referrer"><blockquote>"Tested for 2 nights and so far so good. The neck support design helps with sleeping posture. So far the neck pain and back pain is reduced and it does help with promoting a good sleep."</blockquote><figcaption><span class="stars" aria-label="5 stars">★★★★★</span> t***t <em>Verified buyer</em></figcaption></figure><figure class="rv"><img src="https://mms.img.susercontent.com/my-11134103-7rash-m670iqegjgbt8e" alt="Photo from a verified buyer" loading="lazy" referrerpolicy="no-referrer"><blockquote>"really really really comfortable to rest on this pillow. good"</blockquote><figcaption><span class="stars" aria-label="5 stars">★★★★★</span> k***u <em>Verified buyer</em></figcaption></figure><figure class="rv"><img src="https://mms.img.susercontent.com/my-11134103-820l7-meebgb2vde6cf2" alt="Photo from a verified buyer" loading="lazy" referrerpolicy="no-referrer"><blockquote>"Deep sleep function. Easy to relax. Now whole family is using it. High recommend it."</blockquote><figcaption><span class="stars" aria-label="5 stars">★★★★★</span> p***n <em>Verified buyer</em></figcaption></figure></div>
+  <div class="rvs rvs2"><figure class="rv nop"><blockquote>"Tested few day can easily get in sleep and next day wake up neck feel relax"</blockquote><figcaption><span class="stars" aria-label="5 stars">★★★★★</span> j***e <em>Verified buyer</em></figcaption></figure><figure class="rv nop"><blockquote>"Good support for my neck, and shoulder pain. A pillow texture is comfortable."</blockquote><figcaption><span class="stars" aria-label="5 stars">★★★★★</span> j***3 <em>Verified buyer</em></figcaption></figure><figure class="rv nop"><blockquote>"Now when I wake up on midnight no need to find medicine for my headche... so happy that I was not regret for choose it."</blockquote><figcaption><span class="stars" aria-label="5 stars">★★★★★</span> v***7 <em>Verified buyer</em></figcaption></figure><figure class="rv nop"><blockquote>"I sleep so well when i use it for the first day. Finally get a pillow that fit my head."</blockquote><figcaption><span class="stars" aria-label="5 stars">★★★★★</span> t***a <em>Verified buyer</em></figcaption></figure></div>
   <div class="proof"><div class="vid"><video controls preload="metadata" playsinline src="https://down-zl-my.vod.susercontent.com/api/v4/11110103/mms/my-11110103-6kgck-m670p4vr7yi137.16000051739458647.mp4"></video></div><div class="wall"><img src="https://mms.img.susercontent.com/my-11134103-7ras8-m6yryq37j3i1a0" alt="Customer photo of Pillow 3.0 from t***t" loading="lazy" referrerpolicy="no-referrer"><img src="https://mms.img.susercontent.com/my-11134103-7rasi-m1o1qtqiuhwn63" alt="Customer photo of Pillow 3.0 from h***9" loading="lazy" referrerpolicy="no-referrer"><img src="https://mms.img.susercontent.com/my-11134103-7rask-m93vvcbbamusf0" alt="Customer photo of Pillow 3.0 from d***9" loading="lazy" referrerpolicy="no-referrer"><img src="https://mms.img.susercontent.com/my-11134103-820l4-mki2sjkj02kk23" alt="Customer photo of Pillow 3.0 from k***r" loading="lazy" referrerpolicy="no-referrer"><img src="https://mms.img.susercontent.com/my-11134103-7rasl-m6gqbjrwasmx8d" alt="Customer photo of Pillow 3.0 from s***9" loading="lazy" referrerpolicy="no-referrer"><img src="https://mms.img.susercontent.com/my-11134103-820lf-mwgsq2qwrkei73" alt="Customer photo of Pillow 3.0 from m***0" loading="lazy" referrerpolicy="no-referrer"><img src="https://mms.img.susercontent.com/my-11134103-820lf-mnefo0ehprew72" alt="Customer photo of Pillow 3.0 from k***f" loading="lazy" referrerpolicy="no-referrer"><img src="https://mms.img.susercontent.com/my-11134103-820l7-meebgb2vde6cf2" alt="Customer photo of Pillow 3.0 from p***n" loading="lazy" referrerpolicy="no-referrer"></div></div>
-  <p class="note">Real reviews from our Shopee store, trimmed for length. Names are partly hidden. Photos and video are from the buyers.</p>
+  <p class="note">Real reviews from verified buyers, trimmed for length. Names are partly hidden. Photos and video are from the buyers.</p>
   <a class="cta" style="max-width:420px;margin-top:22px" href="https://jaserie.com/product/jaserie-pillow/">Add to cart <small>RM258</small></a>
  </div>
 </section>
@@ -269,6 +324,29 @@ footer a{font-weight:700;color:var(--navy)}
    <p class="sub">Cool Comfort gives an instant cool feel and is light and breathable, good for hot sleepers and warm nights. Cloud Comfort is soft and quilted with plush padding.</p>
   </div>
  </div>
+</section>
+
+<section class="cream" id="details">
+ <div class="wrap two" style="align-items:start">
+  <div class="stack">
+   <img class="ba" src="assets/l_box.webp" alt="Pillow 3.0 on a bed next to its retail box" loading="lazy" width="1024" height="1024">
+   <img class="ba" src="assets/l_zip.webp" alt="Pillowcase zip open, showing the inner cover over the foam" loading="lazy" width="1024" height="1024">
+  </div>
+  <div>
+   <h2>What you get and what it is made of</h2>
+   <dl class="spec">
+    <div><dt>Pillow</dt><dd>Jaserie Deep Sleep Pillow 3.0, firm, with a removable adjustment extension.</dd></div>
+    <div><dt>Pillowcase</dt><dd>The RM258 set includes a Cool Comfort pillowcase. Extra pillowcases are RM50 each.</dd></div>
+    <div><dt>Height</dt><dd>6 to 8 cm depending on the extension.</dd></div>
+    <div><dt>Core</dt><dd>Memory foam, infused with bamboo charcoal. Resists bacteria, dust mites, moisture and odour.</dd></div>
+    <div><dt>Cool Comfort case</dt><dd>Very soft nylon that feels cool to the touch.</dd></div>
+    <div><dt>Best for</dt><dd>Back and side sleepers, ages 12 and up, 75 kg and above.</dd></div>
+   </dl>
+   <h3 style="margin-top:26px">Care</h3>
+   <p class="sub" style="font-size:16px;margin-top:6px">The memory foam cannot be washed in water. The pillowcase keeps it clean, so wash the case and wipe the foam with a fabric spray.</p>
+  </div>
+ </div>
+ <div class="wrap" style="margin-top:28px"><figure class="fig" style="max-width:760px;margin:0 auto"><img src="assets/l_care.webp" alt="Care instructions: remove the cover, wash it in cold or lukewarm water, clean the foam with fabric spray and air dry indoors" loading="lazy" width="1024" height="888"></figure></div>
 </section>
 
 <section id="faq">
@@ -310,6 +388,11 @@ footer a{font-weight:700;color:var(--navy)}
  new IntersectionObserver(function(e){vis.c=e[0].isIntersecting;sync()}).observe(cta);
  new IntersectionObserver(function(e){vis.f=e[0].isIntersecting;sync()}).observe(fin);
 })();
+</script>
+<script>
+(function(){var r=document.getElementById('reels'),done=false;
+function load(){if(done)return;done=true;var s=document.createElement('script');s.async=true;s.src='https://www.instagram.com/embed.js';s.onload=function(){window.instgrm&&window.instgrm.Embeds.process()};document.body.appendChild(s)}
+new IntersectionObserver(function(e,o){if(e[0].isIntersecting){load();o.disconnect()}},{rootMargin:'400px'}).observe(r)})();
 </script>
 </body>
 </html>

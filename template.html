@@ -478,6 +478,7 @@ footer a{font-weight:700;color:var(--navy)}
 <script>(function(){
 var SPEED=28; /* px per second: slow drift */
 ['ugcrow','hs','reels'].forEach(function(id){var r=document.getElementById(id);if(!r)return;
+ if(getComputedStyle(r).overflowX!=='auto')r=r.querySelector('.vcs')||r;
  r.style.scrollSnapType='none';
  var hold=0,inview=false,pos=r.scrollLeft,dir=1,last=0;
  function stop(){hold=performance.now()+5000}

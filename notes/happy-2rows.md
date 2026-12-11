@@ -1,32 +1,38 @@
-# Happy sleepers: 2 auto-scrolling photo rows (port to WordPress)
+# Happy sleepers: 2 auto-scrolling photo rows, no shared faces (port to WordPress)
 
 Prototype: https://jasperchan3211.github.io/jaserie-pillow3-mockup/ (section `#happy`). Source of truth: `template.html` (built to `index.html` by `build.py`).
 
-## Assets (all new in this change, `assets/`)
-16 tiles, 360x450 (4:5) webp, 4 to 16 KB each, about 156 KB in total. Row 1 = hp01..hp08, row 2 = hp09..hp16.
+## Rule that makes it safe
+The two rows use two DISJOINT sets of people, so nobody can be visible in both rows at any scroll position.
+- Row 1 (ps01..ps08): persons A, B, C (2 shots each) + H, G (tudong, 1 shot each).
+- Row 2 (ps09..ps16): persons D, E, F (2 shots each) + J, I (tudong, 1 shot each).
+- Inside a row a person's 2 shots are 5 tiles apart (positions 1/6, 2/7, 3/8), so they never share the screen (phone ~3.8 tiles, desktop ~4.6).
+- Tudong 4 of 16 (25%). Ten distinct people.
+- When adding tiles: a new person goes in exactly one row; never put a person in both rows.
 
-| file | person | note |
+## Assets (`assets/ps01..ps16.webp`)
+New file names on purpose: the earlier `hp*` names had been reused for different images, which would show stale cached photos. Old `hp01..hp16.webp` deleted. 360x450 (4:5) webp, 4 to 16 KB each, ~156 KB total.
+
+| file | row | who |
 |---|---|---|
-| assets/hp01.webp | A | Chinese woman, thumbs up (v01@34) |
-| assets/hp02.webp | G | tudong, asleep (v07) |
-| assets/hp03.webp | C | Chinese woman asleep (v11@36) |
-| assets/hp04.webp | F | Chinese woman holding pillow (photo) |
-| assets/hp05.webp | D | Chinese woman asleep (v17@22) |
-| assets/hp06.webp | I | tudong, hugging pillow (photo) |
-| assets/hp07.webp | B | Chinese woman asleep (v03@19.4) |
-| assets/hp08.webp | E | Chinese woman side-lying (w06@28) |
-| assets/hp09.webp | B | (v03@18.8) |
-| assets/hp10.webp | A | eyes closed (v01@32) |
-| assets/hp11.webp | D | (v17@20.5) |
-| assets/hp12.webp | H | tudong, holding pillow (photo) |
-| assets/hp13.webp | E | on her back (w06@30) |
-| assets/hp14.webp | F | hugging pillow (photo) |
-| assets/hp15.webp | C | (v11@41) |
-| assets/hp16.webp | J | tudong, smiling (v02@60) |
+| assets/ps01.webp | 1 | B (Chinese) shot 1 |
+| assets/ps02.webp | 1 | A (Chinese) thumbs up |
+| assets/ps03.webp | 1 | C (Chinese) asleep, floral pyjamas |
+| assets/ps04.webp | 1 | H tudong, white, holding pillow |
+| assets/ps05.webp | 1 | G tudong, grey, asleep |
+| assets/ps06.webp | 1 | B shot 2 |
+| assets/ps07.webp | 1 | A shot 2 (eyes closed) |
+| assets/ps08.webp | 1 | C shot 2 (looking aside) |
+| assets/ps09.webp | 2 | E (Chinese) side-lying, blue tee |
+| assets/ps10.webp | 2 | F (Chinese) navy scrubs with box |
+| assets/ps11.webp | 2 | D (Chinese) asleep, pink pyjamas |
+| assets/ps12.webp | 2 | J tudong, pink, smiling |
+| assets/ps13.webp | 2 | I tudong, maroon, hugging pillow |
+| assets/ps14.webp | 2 | E shot 2 (on her back) |
+| assets/ps15.webp | 2 | F shot 2 |
+| assets/ps16.webp | 2 | D shot 2 |
 
-Removed: assets/happy1.webp .. happy6.webp (replaced by hp01..hp16). Also used by the "seen" faces link in the hero: hp01, hp03, hp08, hp07.
-Ten distinct people (A,B,C,D,E,F = Chinese, shown twice each; G,H,I,J = tudong, once each). Tudong = 4/16 = 25%. No person twice in a row, none twice in the same column across rows.
-Unchanged but fixed: the alt text of the `ugcv2` video card now says "Woman" (was wrongly "Man").
+The hero "seen" faces link uses ps02, ps03, ps09, ps01.
 
 ## CSS (inside `<style>`)
 ```css
@@ -42,9 +48,11 @@ Unchanged but fixed: the alt text of the `ugcv2` video card now says "Woman" (wa
 ```
 Desktop media query (min-width block), add:
 ```css
- .hs{padding-left:max(18px,calc((100vw - 1120px)/2 + 18px))}
- .hp{flex:0 0 156px}
+ .hwrap{max-width:1120px;margin-left:auto;margin-right:auto}
+ .hs{padding-left:0;padding-right:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+ .hp{flex:0 0 232px}
 ```
+Desktop tiles are 232px and rows are clipped to the 1120px container with a soft edge mask (~4.6 tiles visible). Phone tiles are `(100vw - 48px) / 3.5`.
 
 ## HTML (replaces the old `<section id="happy">`)
 ```html
@@ -54,7 +62,7 @@ Desktop media query (min-width block), add:
   <h2>Happy sleepers on Pillow 3.0</h2>
   <p class="sub">A few of the people who sleep on the light blue pillow.</p>
  </div>
- <div class="hwrap"><div class="hs" id="hs" role="group" aria-label="Happy sleepers, row 1"><figure class="hp"><img src="assets/hp01.webp" alt="Woman smiling with a thumbs up, light blue pillow behind her" loading="lazy" width="360" height="450"></figure><figure class="hp"><img src="assets/hp02.webp" alt="Woman in a tudong asleep on the light blue pillow" loading="lazy" width="360" height="450"></figure><figure class="hp"><img src="assets/hp03.webp" alt="Woman asleep on her side on the light blue pillow" loading="lazy" width="360" height="450"></figure><figure class="hp"><img src="assets/hp04.webp" alt="Woman smiling as she holds up the light blue pillow" loading="lazy" width="360" height="450"></figure><figure class="hp"><img src="assets/hp05.webp" alt="Woman asleep with her head on the light blue pillow" loading="lazy" width="360" height="450"></figure><figure class="hp"><img src="assets/hp06.webp" alt="Woman in a tudong hugging the light blue pillow" loading="lazy" width="360" height="450"></figure><figure class="hp"><img src="assets/hp07.webp" alt="Woman asleep on the light blue pillow" loading="lazy" width="360" height="450"></figure><figure class="hp"><img src="assets/hp08.webp" alt="Woman sleeping on her side on the light blue pillow" loading="lazy" width="360" height="450"></figure></div><div class="hs" id="hs2" role="group" aria-label="Happy sleepers, row 2"><figure class="hp"><img src="assets/hp09.webp" alt="Woman resting with her cheek on the light blue pillow" loading="lazy" width="360" height="450"></figure><figure class="hp"><img src="assets/hp10.webp" alt="Woman with her eyes closed, the light blue pillow behind her" loading="lazy" width="360" height="450"></figure><figure class="hp"><img src="assets/hp11.webp" alt="Woman asleep on her back on the light blue pillow" loading="lazy" width="360" height="450"></figure><figure class="hp"><img src="assets/hp12.webp" alt="Woman in a tudong smiling as she holds the light blue pillow" loading="lazy" width="360" height="450"></figure><figure class="hp"><img src="assets/hp13.webp" alt="Woman lying on her back on the light blue pillow" loading="lazy" width="360" height="450"></figure><figure class="hp"><img src="assets/hp14.webp" alt="Woman smiling as she hugs the light blue pillow" loading="lazy" width="360" height="450"></figure><figure class="hp"><img src="assets/hp15.webp" alt="Woman looking aside next to the light blue pillow" loading="lazy" width="360" height="450"></figure><figure class="hp"><img src="assets/hp16.webp" alt="Woman in a tudong smiling as she rests on the light blue pillow" loading="lazy" width="360" height="450"></figure></div></div>
+ <div class="hwrap"><div class="hs" id="hs" role="group" aria-label="Happy sleepers, row 1"><figure class="hp"><img src="assets/ps01.webp" alt="Woman asleep on the light blue pillow" loading="lazy" width="360" height="450"></figure><figure class="hp"><img src="assets/ps02.webp" alt="Woman smiling with a thumbs up, light blue pillow behind her" loading="lazy" width="360" height="450"></figure><figure class="hp"><img src="assets/ps03.webp" alt="Woman asleep on her side on the light blue pillow" loading="lazy" width="360" height="450"></figure><figure class="hp"><img src="assets/ps04.webp" alt="Woman in a tudong smiling as she holds the light blue pillow" loading="lazy" width="360" height="450"></figure><figure class="hp"><img src="assets/ps05.webp" alt="Woman in a tudong asleep on the light blue pillow" loading="lazy" width="360" height="450"></figure><figure class="hp"><img src="assets/ps06.webp" alt="Woman resting with her cheek on the light blue pillow" loading="lazy" width="360" height="450"></figure><figure class="hp"><img src="assets/ps07.webp" alt="Woman with her eyes closed, the light blue pillow behind her" loading="lazy" width="360" height="450"></figure><figure class="hp"><img src="assets/ps08.webp" alt="Woman looking aside next to the light blue pillow" loading="lazy" width="360" height="450"></figure></div><div class="hs" id="hs2" role="group" aria-label="Happy sleepers, row 2"><figure class="hp"><img src="assets/ps09.webp" alt="Woman sleeping on her side on the light blue pillow" loading="lazy" width="360" height="450"></figure><figure class="hp"><img src="assets/ps10.webp" alt="Woman smiling as she holds up the light blue pillow" loading="lazy" width="360" height="450"></figure><figure class="hp"><img src="assets/ps11.webp" alt="Woman asleep with her head on the light blue pillow" loading="lazy" width="360" height="450"></figure><figure class="hp"><img src="assets/ps12.webp" alt="Woman in a tudong smiling as she rests on the light blue pillow" loading="lazy" width="360" height="450"></figure><figure class="hp"><img src="assets/ps13.webp" alt="Woman in a tudong hugging the light blue pillow" loading="lazy" width="360" height="450"></figure><figure class="hp"><img src="assets/ps14.webp" alt="Woman lying on her back on the light blue pillow" loading="lazy" width="360" height="450"></figure><figure class="hp"><img src="assets/ps15.webp" alt="Woman smiling as she hugs the light blue pillow" loading="lazy" width="360" height="450"></figure><figure class="hp"><img src="assets/ps16.webp" alt="Woman asleep on her back on the light blue pillow" loading="lazy" width="360" height="450"></figure></div></div>
  <div class="wrap">
   <p class="note">Pillow shown with the Cool Comfort pillowcase.</p>
   <a class="cta" href="https://jaserie.com/product/jaserie-pillow/">Add to cart <small>RM258</small></a>
@@ -62,7 +70,7 @@ Desktop media query (min-width block), add:
 </section>
 ```
 
-## JS (end of body, existing auto-scroll with the new ids; row `hs2` starts at the far end and drifts left at 24 px/s, others 28 px/s right)
+## JS (end of body; existing auto-scroll with the new ids. `hs2` starts at the far end and drifts left at 24 px/s, `hs` drifts right at 28 px/s)
 ```html
 <script>(function(){
 var SPEED=28; /* px per second: slow drift */
@@ -85,10 +93,10 @@ var SPEED=28; /* px per second: slow drift */
  requestAnimationFrame(tick);
 });})();</script>
 ```
-The old arrow buttons (`#hprev`, `#hnext`) and their `arrows(...)` call were removed. Rows are still swipeable; a touch or hover pauses drift for 5 s.
+Rows stay swipeable; touch or hover pauses drift for 5 s. No arrow buttons.
 
 ## Porting notes
-- Keep the `id`s `hs`/`hs2` or update the id list in the JS array.
-- Tile width on phones = `(100vw - 18px - 30px) / 3.5`; desktop = 156px.
-- Keep `loading="lazy"` and the width/height attributes (no layout shift).
-- Do not add names or handles to alt text or captions.
+- Keep ids `hs`/`hs2` or update the id list in the JS.
+- Keep `loading="lazy"` and width/height attributes.
+- No names or handles in alt text or captions.
+- Use a new file name whenever an image changes (cache).
